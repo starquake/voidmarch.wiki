@@ -1,0 +1,46 @@
+# Feedback queue
+
+*Kept by Claude (AI pair-programmer working with @starquake); edits by anyone are welcome.*
+
+Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-28: "if I have more feedback put it in a queue of things to work out but keep focus on what we were working on"). Items are worked out one at a time: each becomes its own ticket, or joins an existing one, when picked up. Ticked means it's handled or has moved to a ticket. Moved here from [#37](https://github.com/starquake/voidmarch/issues/37) on 2026-09-28 (@starquake: "can you add the feedback queue to a MD file instead of a ticket?", then the wiki).
+
+## Open
+
+- [x] **Focus target is hard on small, fast ships** → [#39](https://github.com/starquake/voidmarch/issues/39) (2026-09-28): "targetting on a bunch of small ships is hard because they move a lot, I understand how it makes sense for a big one, but it doesn't really work for small ones." Ideas: "focus what I'm shooting at" (the enemy the player last hit), a larger pick radius, or focusing an area.
+- [x] **Ordering several groups is not easy** → [#39](https://github.com/starquake/voidmarch/issues/39) (orders now go to the whole wing) (2026-09-28): "Ordering multiple groups is also not that easy." With at most 3 companions (the production limits now apply in development too), maybe per-companion keys, or a group cycle.
+
+- [ ] **The background repeats on larger screens** (found 2026-09-28 while checking [#38](https://github.com/starquake/voidmarch/issues/38) at 1600×900, 150% scaling): the parallax background is a 640×360 tile, and at zoom 3 the view is 800×450, so the tile repeats, with two ringed planets in the corners.
+- [ ] **`multiplayer.spec.ts` asserts on a shared count** (found 2026-09-28): "Mo sees Sanne's shots" checks Mo's total `projectiles`. When specs run in parallel, enemy bullets from other players' fights near home change that count, so the check can fail; one worker (CI, and everywhere once [#33](https://github.com/starquake/voidmarch/issues/33) lands) hides it. It should count Sanne's shots on Mo's side instead, for example a remote-shot count in the debug state.
+
+- [ ] **Fights never end** (2026-09-28): "Right now there is a never ending stream of enemies. When is an attack finished though?" Today the hub tops enemies up around every ship outside the safe zone, one spawn a second, forever; the only break is flying home. Ideas: waves with lulls (a patrol, destroyed, then a quiet spell before a bigger one); patrols from nests ([#9](https://github.com/starquake/voidmarch/issues/9)); encounters of a few waves ending in the Frigate ([#7](https://github.com/starquake/voidmarch/issues/7)); or a heat meter. Suggested: waves now, growing into encounters with a boss; squadrons ([#42](https://github.com/starquake/voidmarch/issues/42)) could each get their own waves.
+
+- [ ] **Planets, stations and landmarks** (2026-09-28): "Should we have planets and stations and stuff like that? Do the packs have these?" The Void packs have one planet (Earth-like, our home), asteroids and backgrounds; no stations, outposts or bases, so those stay out (CLAUDE.md). Options within the art rule: recoloured planets as landmarks (a hub per ring, §8); asteroid fields as terrain (mining is milestone 10); the big Kla'ed ships as landmarks (a parked Dreadnought, milestone 7).
+
+- [ ] **Experiment with fonts** (2026-09-28): "Can you experiment with fonts?" Everything uses the browser's monospace today (the HUD, labels, the ring, the name and join screens). The Void packs have no fonts, so a pixel font would come from elsewhere (open-licence, e.g. Press Start 2P, VT323, Silkscreen from Google Fonts, self-hosted); first decide whether a font counts under the art rule. Try a few in mockups.
+
+- [ ] **Companions pick among the nearest enemies, not always the nearest** (2026-09-28): "When picking any of the closest enemies, randomize to pick any of the 3 closest. Instead of going to the closest. Unless of course the enemy is much further away." Today `chooseTarget` in `sim/brain.ts` (moving to Go in [#50](https://github.com/starquake/voidmarch/issues/50)) ranks by support-first, then weakest when aggressive, then distance, so a whole squadron piles onto one enemy. Proposal: among the 3 best-ranked, keep those within about 1.5× the best one's distance (a tunable) and pick one per companion. The brain re-picks every frame, so a random pick would jitter. A stable choice works instead: the lowest hash of (companion seed, enemy id). It stays pure and seeded, differs per companion, and holds until that enemy dies or drops out of range. Focus orders and Support-first still win.
+
+- [ ] **Play-test with latency, and companions trailing at 200 ms** (2026-09-28): "Does the system still work with 200ms delay to the server?"
+  - Yes on paper: your own ship, your hits and enemy bullets are unaffected, and other players are drawn about 0.3 s in the past instead of 0.1 s.
+  - The visible effect: server-flown companions trail about 100–150 px behind their slots at full speed. The server steers them to where it saw you about 0.2 s ago, plus their reaction delay, and your screen draws them another ~0.3 s behind.
+  - Jitter above ~100 ms, not steady delay, is what freezes and jumps remote ships.
+  - Ideas: a dev-only `LAG_MS` server setting that holds messages both ways, to try 200–400 ms with jitter on a LAN; the server extrapolating the owner by measured latency; drawing your own companions with less delay.
+
+## Already in a ticket
+
+- [x] Bumping so ships don't overlap, with a little damage: input on [#5](https://github.com/starquake/voidmarch/issues/5) (Milestone 4).
+- [x] The order ring looks plain, and the HUD order line is confusing: [#35](https://github.com/starquake/voidmarch/issues/35) (mockups await sign-off).
+- [x] Enemy bullets should stand out more than ours: [#36](https://github.com/starquake/voidmarch/issues/36), built in [#38](https://github.com/starquake/voidmarch/issues/38) (blue recolour and a blue glow, scaled with zoom).
+- [x] Companions lost when a player drops for silence: [#34](https://github.com/starquake/voidmarch/issues/34).
+- [x] Revisit whether focus overrides Hold fire, once the orders are playable: [#13](https://github.com/starquake/voidmarch/issues/13).
+- [x] Companions reacting all at once: done in [#33](https://github.com/starquake/voidmarch/issues/33) (reaction times per companion).
+- [x] Development servers should keep the production limits: done in [#33](https://github.com/starquake/voidmarch/issues/33).
+
+
+
+
+
+
+
+
+
