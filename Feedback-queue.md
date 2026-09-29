@@ -25,6 +25,7 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
   - The visible effect: server-flown companions trail about 100–150 px behind their slots at full speed. The server steers them to where it saw you about 0.2 s ago, plus their reaction delay, and your screen draws them another ~0.3 s behind.
   - Jitter above ~100 ms, not steady delay, is what freezes and jumps remote ships.
   - Ideas: a dev-only `LAG_MS` server setting that holds messages both ways, to try 200–400 ms with jitter on a LAN; the server extrapolating the owner by measured latency; drawing your own companions with less delay.
+- [ ] **Firefox draws the game smaller than Chromium** (2026-09-29, while testing [#65](https://github.com/starquake/voidmarch/pull/65)): "there is a difference in zooming between chromium and firefox. Firefox is smaller." The zoom is the largest whole number of device pixels per art pixel that fits the 640×360 view (`integerZoom` over the canvas's device-pixel size, `display.ts`). So a different `devicePixelRatio` in Firefox, from its own page zoom, its scaling or a fractional ratio, can step the whole view down a zoom level. To check: `window.devicePixelRatio` and `window.voidmarch.zoom` in both browsers at the same window size.
 
 ## Already in a ticket
 
