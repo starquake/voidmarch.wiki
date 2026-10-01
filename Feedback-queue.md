@@ -35,6 +35,7 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
   - **Where it shows:** on the join screen and on the "You're down" panel ([#47](https://github.com/starquake/voidmarch/issues/47)).
   - **Facts:** the server already sees kills (`EnemyDestroyed.by_player_id`), hits (`Hit`), shots (`Shot`), downs and revives.
   - **To decide:** per session, per weekend or all time (stored); for the whole server or by squadron; and how it fits #91's move of the HUD to UI.
+  - **Mission stats** (2026-10-01, while testing [#108](https://github.com/starquake/voidmarch/pull/108)): "Also announce that a mission was finished. Maybe with mission stats who made the most kills, hit/miss ratio, kill/death ratio." The finished-mission announcement is built in #108. The stats belong here: per mission (the sector), shown on its "Mission complete" banner.
   - It needs a mockup first.
 
 ## Already in a ticket
