@@ -29,6 +29,14 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
 - [ ] **Enemies lose interest when everyone is down** (2026-09-29, while testing [#69](https://github.com/starquake/voidmarch/pull/69)): "When everybody died the enemies should lose interest and fly away." Today enemies already stop targeting downed ships ([#47](https://github.com/starquake/voidmarch/issues/47)). With nobody up nearby they only coast to a stop and hang there, then vanish after 30 s (`despawnAfter` in `internal/game/enemies.go`). Idea: with no target left within `nearRadius`, they turn and fly off, away from the downed ships, and despawn once out of view. That also opens a quiet window for a respawn or revive. It ties in with "Fights never end" above.
 - [x] **Screen-relative controls by default** → [#104](https://github.com/starquake/voidmarch/issues/104) (2026-10-01, while testing [#103](https://github.com/starquake/voidmarch/pull/103)): "Can you make the screen-relative controls the default?" Today ship-relative is the default (W flies toward the mouse), and **C** switches to screen-relative (W is up the screen), remembered per browser. The change: start in screen-relative, keep C to switch, and keep a remembered choice. Touches the sim's default control mode, the E2E sandbox specs, and the README's controls table.
 
+- [ ] **A leaderboard on joining and when down** (2026-10-01, while [#93](https://github.com/starquake/voidmarch/issues/93) was being built): "When joining and when dead show a leaderboard with hit/miss ratio and killcounts and maybe some other interesting stats.", then "Death kill ratio".
+  - **Stats it asks for:** hit/miss ratio (accuracy), kill counts, and kills per death.
+  - **Candidates beyond those:** revives given, derelicts rescued, sectors cleared, parts found, damage taken, and companion kills.
+  - **Where it shows:** on the join screen and on the "You're down" panel ([#47](https://github.com/starquake/voidmarch/issues/47)).
+  - **Facts:** the server already sees kills (`EnemyDestroyed.by_player_id`), hits (`Hit`), shots (`Shot`), downs and revives.
+  - **To decide:** per session, per weekend or all time (stored); for the whole server or by squadron; and how it fits #91's move of the HUD to UI.
+  - It needs a mockup first.
+
 ## Already in a ticket
 
 - [x] Bumping so ships don't overlap, with a little damage: input on [#5](https://github.com/starquake/voidmarch/issues/5) (Milestone 4).
