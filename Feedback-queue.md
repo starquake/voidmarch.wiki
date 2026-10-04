@@ -6,6 +6,10 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
 
 ## Open
 
+- [ ] **Enemy ideas: ships that teleport into place** (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "Some enemy ideas for on the feedback page: Add ships the teleport into place."
+  - Enemies would arrive with an animation, rather than flying in from out of view (`freePost` in `internal/game/sectors.go` places a garrison ship out of every ship's sight today).
+  - **The art:** the Void packs have no teleport sheet. [#190](https://github.com/starquake/voidmarch/issues/190) has the same gap for derelicts, and its answer (a tinted shield animation closing round the ship) could serve both.
+  - **To decide:** whether it's every garrison ship, a faction's trait like #138's flanking and dodging, or a new class; and whether a warning shows where one is about to appear.
 - [x] **Focus target is hard on small, fast ships** → [#39](https://github.com/starquake/voidmarch/issues/39) (2026-09-28): "targetting on a bunch of small ships is hard because they move a lot, I understand how it makes sense for a big one, but it doesn't really work for small ones." Ideas: "focus what I'm shooting at" (the enemy the player last hit), a larger pick radius, or focusing an area.
 - [x] **Ordering several groups is not easy** → [#39](https://github.com/starquake/voidmarch/issues/39) (orders now go to the whole wing) (2026-09-28): "Ordering multiple groups is also not that easy." With at most 3 companions (the production limits now apply in development too), maybe per-companion keys, or a group cycle.
 
