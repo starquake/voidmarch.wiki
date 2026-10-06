@@ -6,6 +6,28 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
 
 ## Open
 
+- [ ] **Waiting at home for downed companions** (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "When I die and the companions are dead too I have to wait at home until they are back"
+  - **Why it happens:** a downed companion goes home to the hangar only after 60 s down (design §5, [#129](https://github.com/starquake/voidmarch/issues/129)). It holds its seat until then, so after a respawn at home there's nothing to summon until that timer runs out.
+  - **Ideas:**
+    - When the owner respawns, their downed companions come home with them at once, back in the hangar and ready to summon.
+    - Or respawning brings them back up beside the owner.
+  - **To decide:** whether that makes going down too cheap. The 60 s was chosen so a downed squad can still be revived in place.
+- [ ] **Is losing a sector to an attack explained?** (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "Is it communicated to the user that if they don't stop the attack on a sector that it will be taken back?"
+  - **Today, only when it starts:** the banner says "Sector E4 is under attack! Destroy the Frigate and its fleet before time runs out, or lose the sector." (`eventStartBanner`, `frontend/src/net/events.ts`).
+  - **After that:** the HUD line is only "E4 under attack · 6:34", so a player who joins mid-attack, or missed the banner, never sees the consequence.
+  - **Ideas:** "E4 under attack · 6:34 left to save it" on the HUD line; and repeat the banner's second line in the last minute.
+- [ ] **Hold 1, 2 or 3 to see the options; tap to cycle** (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "When holding 1, 2 or 3 it should show the options instead of cycle. That way we can read it using the keyboard too." Then: "So I guess the cycle should be done on key release", "unless I certain holding threshold is met".
+  - **Today** ([#191](https://github.com/starquake/voidmarch/issues/191)): 1, 2 and 3 cycle the weapon, engine and shield at once on key-down (`nextPart`). Only a click on a slot opens its drop-up, with each part's name and hint.
+  - **Proposed:**
+    - Pressing the key starts a short timer.
+    - Released before the threshold, it cycles, as today, but on key-up.
+    - Held past the threshold, it opens that slot's drop-up instead and doesn't cycle.
+  - **To decide:**
+    - the threshold, perhaps about 250 ms;
+    - how to pick from the open drop-up with the keyboard: another press of the same key steps through it, arrow keys, or W/S;
+    - whether releasing fits the highlighted part or the list stays open until a pick.
+  - Touch and mouse are unchanged.
+
 - [ ] **A spiral volley for a boss** (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "One of the bosses should do a volley of bullets like a spiral. Don't know any of them do that yet?"
   - **None does yet.** The bosses' volleys (`internal/sim/patterns.go`) are:
     - the Frigate's ring, all bullets at once;
