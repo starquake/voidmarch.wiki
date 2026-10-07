@@ -6,13 +6,13 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
 
 ## Open
 
-- [ ] **Waiting at home for downed companions** (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "When I die and the companions are dead too I have to wait at home until they are back"
+- [x] **Waiting at home for downed companions** → [#271](https://github.com/starquake/voidmarch/issues/271) (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "When I die and the companions are dead too I have to wait at home until they are back"
   - **Why it happens:** a downed companion goes home to the hangar only after 60 s down (design §5, [#129](https://github.com/starquake/voidmarch/issues/129)). It holds its seat until then, so after a respawn at home there's nothing to summon until that timer runs out.
   - **Ideas:**
     - When the owner respawns, their downed companions come home with them at once, back in the hangar and ready to summon.
     - Or respawning brings them back up beside the owner.
   - **To decide:** whether that makes going down too cheap. The 60 s was chosen so a downed squad can still be revived in place.
-- [ ] **Is losing a sector to an attack explained?** (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "Is it communicated to the user that if they don't stop the attack on a sector that it will be taken back?"
+- [x] **Is losing a sector to an attack explained?** → [#272](https://github.com/starquake/voidmarch/issues/272) (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "Is it communicated to the user that if they don't stop the attack on a sector that it will be taken back?"
   - **Today, only when it starts:** the banner says "Sector E4 is under attack! Destroy the Frigate and its fleet before time runs out, or lose the sector." (`eventStartBanner`, `frontend/src/net/events.ts`).
   - **After that:** the HUD line is only "E4 under attack · 6:34", so a player who joins mid-attack, or missed the banner, never sees the consequence.
   - **Ideas:** "E4 under attack · 6:34 left to save it" on the HUD line; and repeat the banner's second line in the last minute.
@@ -28,18 +28,18 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
     - whether releasing fits the highlighted part or the list stays open until a pick.
   - Touch and mouse are unchanged.
 
-- [ ] **A spiral volley for a boss** (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "One of the bosses should do a volley of bullets like a spiral. Don't know any of them do that yet?"
+- [x] **A spiral volley for a boss** → [#273](https://github.com/starquake/voidmarch/issues/273) (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "One of the bosses should do a volley of bullets like a spiral. Don't know any of them do that yet?"
   - **None does yet.** The bosses' volleys (`internal/sim/patterns.go`) are:
     - the Frigate's ring, all bullets at once;
     - each Dreadnought's ring (or the Nairan's fan of Torpedoes), Ray sweep, and fan of Waves or Rockets.
   - **How it could work:** a spiral is a ring fired a few bullets at a time, each burst a little further round. It fits the seeded volleys: the server sends a short run of `EnemyFired` a few ticks apart with the start angle advancing, so every client draws the same spiral, and nothing new goes on the wire.
   - **To decide:** which boss gets it, maybe a Dreadnought's fourth volley or the Frigate's when its shield is down; its direction and speed; and how many arms.
-- [ ] **Item and upgrade ideas: evade, boost and shields that ignore weak hits** (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "Ideas for items/upgrades. Allow jumps forward like in an Action RPG (Evade). Or allow having a boost for a few seconds which makes you move forward quicker. Maybe some shields should negate some attacks of a certain value. A beginner shield should shield you form 1 point attacks."
+- [x] **Item and upgrade ideas: evade, boost and shields that ignore weak hits** → [#274](https://github.com/starquake/voidmarch/issues/274) (evade), [#275](https://github.com/starquake/voidmarch/issues/275) (boost) and [#276](https://github.com/starquake/voidmarch/issues/276) (shields) (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "Ideas for items/upgrades. Allow jumps forward like in an Action RPG (Evade). Or allow having a boost for a few seconds which makes you move forward quicker. Maybe some shields should negate some attacks of a certain value. A beginner shield should shield you form 1 point attacks."
   - **Evade:** a short dash with a cooldown, maybe passing through bullets for a moment. It's a new control (a key and a touch button) and needs a sprite: the engines' "Powering" animations could show it.
   - **Boost:** a few seconds of extra speed. The Main Ship pack's engines (Base, Big Pulse, Burst, Supercharged) and their "Powering" sheets could carry it, perhaps as each engine's own active ability.
   - **Shields that ignore weak hits:** today every hit is worth 1 (`TakeHit` in `internal/sim/damage.go`), and a shield absorbs its Strength in hits from the sides it covers. Hits with a value first (Scouts 1, Bombers and Torpedoes more, boss shots most); then a shield could ignore anything at or under its rating, the beginner's Front Shield shrugging off 1-point hits.
   - **To decide:** parts that drop (like weapons today) or upgrades on existing parts (like tiers, [#77](https://github.com/starquake/voidmarch/issues/77)); and how they fit [#191](https://github.com/starquake/voidmarch/issues/191)'s in-fight switching.
-- [ ] **Enemy ideas: ships that teleport into place** (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "Some enemy ideas for on the feedback page: Add ships the teleport into place."
+- [x] **Enemy ideas: ships that teleport into place** → [#277](https://github.com/starquake/voidmarch/issues/277) (2026-10-04, while [#189](https://github.com/starquake/voidmarch/pull/189) was in review): "Some enemy ideas for on the feedback page: Add ships the teleport into place."
   - Enemies would arrive with an animation, rather than flying in from out of view (`freePost` in `internal/game/sectors.go` places a garrison ship out of every ship's sight today).
   - **The art:** the Void packs have no teleport sheet. [#190](https://github.com/starquake/voidmarch/issues/190) has the same gap for derelicts, and its answer (a tinted shield animation closing round the ship) could serve both.
   - **To decide:** whether it's every garrison ship, a faction's trait like #138's flanking and dodging, or a new class; and whether a warning shows where one is about to appear.
