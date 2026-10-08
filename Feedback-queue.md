@@ -6,6 +6,10 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
 
 ## Open
 
+- [ ] **A sector under attack can't be picked as the mission** (2026-10-08, play-testing staging): "I can only select the red hexagons as a goal, even when they are under attack"
+  - **Why it happens:** a mission can only be a sector that is open, not home and not cleared ([#101](https://github.com/starquake/voidmarch/issues/101), [#123](https://github.com/starquake/voidmarch/issues/123)). A sector under attack ([#102](https://github.com/starquake/voidmarch/issues/102)) is still cleared, so the map (`canPick`) and the server (`Hub.pickMission`) both refuse it. A red arrow points to the attack, but the squadron can't be sent there.
+  - **Idea:** a sector under attack can be picked too; the mission ends when the attack is won or lost.
+  - **To decide:** what a mission to a defended sector rewards, and where the mission goes next when the attack ends.
 - [x] **Waiting at home for downed companions** → [#271](https://github.com/starquake/voidmarch/issues/271) (2026-10-06, play-testing [#224](https://github.com/starquake/voidmarch/pull/224)): "When I die and the companions are dead too I have to wait at home until they are back"
   - **Why it happens:** a downed companion goes home to the hangar only after 60 s down (design §5, [#129](https://github.com/starquake/voidmarch/issues/129)). It holds its seat until then, so after a respawn at home there's nothing to summon until that timer runs out.
   - **Ideas:**
