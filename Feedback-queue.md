@@ -6,6 +6,10 @@ Feedback that comes up mid-work, mostly from play-testing (@starquake, 2026-09-2
 
 ## Open
 
+- [ ] **Hints while playing** (2026-11-26, @starquake): "We hints while playing so people know what to do."
+  - **Today:** the intro screen on first visit and on F1 ([#209](https://github.com/starquake/voidmarch/issues/209)), the mission's gold arrow, and toasts for notices ([#91](https://github.com/starquake/voidmarch/issues/91)). Nothing reacts to what a new player is doing.
+  - **Idea:** short, one-time hints at the moment they matter, shown as a toast: "Press G at home for a companion", "Fly over the part to take it", "Your shield faces the mouse", "Hover beside a downed friend to revive them", "Press M for the map". Each shows until done or dismissed, and never again; a setting turns them off.
+  - **To decide:** which moments get a hint, and whether they're kept per player on the server or per browser.
 - [ ] **Show when someone goes down** (2026-11-26, a list from @starquake; quotes as written, translated where Dutch): "Als je down gaat een soort alert op de kaart sturen, melding tonen op scherm. Misschien dit soort meldingen in een log laten zien?" (When you go down, send an alert on the map and show a notice on screen. Maybe show notices like this in a log?) Also: "Melding op respawn?" (A notice on respawn?)
   - **Idea:** a marker on the map and minimap where a player went down, a toast for squadmates, and a short scrollable log of recent notices.
 - [ ] **A slow homing missile for the bosses** (2026-11-26, a list from @starquake; quotes as written, translated where Dutch): "Bij eindbaas toevoegen: Guided missile die je volgt, langzaam maar hij komt wel achter je aan." (Add to the boss: a guided missile that follows you, slow but it keeps coming.)
